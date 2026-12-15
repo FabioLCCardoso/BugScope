@@ -1,0 +1,45 @@
+# BugScope | Ambiente local de desenvolvimento
+# Executar o Docker Compose na pasta que contém o artisan e o .env.
+# Um nome próprio preserva o volume da etapa 1 instalada em uma pasta bugscope.
+name: bugscope-dev
+services:
+  app:
+    # A imagem só precisa dos arquivos que estão em docker/php.
+    build: ./docker/php
+    working_dir: /var/www/html
+    # O código fica no computador. Uma edição no editor aparece no contêiner.
+    volumes:
+      - .:/var/www/html
+    # O navegador acessa a porta 8000 deste computador.
+    ports:
+      - "127.0.0.1:8000:8000"
+    # O servidor de desenvolvimento escuta a interface de rede do contêiner.
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-bookworm
+    # O Compose lê estas três variáveis do .env ao lado deste arquivo.
+    # O Postgres usa os valores para inicializar um volume vazio.
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:?Preencha DB_DATABASE no .env}
+      POSTGRES_USER: ${DB_USERNAME:?Preencha DB_USERNAME no .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Preencha DB_PASSWORD no .env}
+    # No Windows, o pgAdmin usa a porta 5433. Dentro da rede, o PHP usa db:5432.
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # O $$ deixa a expansão destas variáveis para o shell do contêiner.
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -p 5432 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+# O volume pertence ao projeto e preserva o banco ao recriar os contêineres.
+volumes:
+  pgdata:
