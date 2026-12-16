@@ -80,3 +80,4 @@ kbd{background:white;color:var(--sub);border:1px solid var(--rule);font-size:11p
  .bugs-table .bug-title{width:100%}.project-cell,.assigned-cell{display:none}.date-cell{margin-left:auto}
  .bug-title a{font-size:14px}.tag{font-size:11px}
 }
+#results{scroll-margin-top:25px;transition:opacity .15s}#results[aria-busy=true]{opacity:.55}
