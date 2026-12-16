@@ -22,6 +22,6 @@ if (Select-String -Path .env -Pattern '^APP_KEY=\s*$' -Quiet) {
 }
 Invoke-BugScopeDocker up -d --wait
 Invoke-BugScopeDocker exec -T app php artisan migrate --no-interaction
-if ($Demo) { Write-Host 'Dados de exemplo disponiveis na etapa 2.' }
+if ($Demo) { Invoke-BugScopeDocker exec -T app php artisan db:seed --class=DemoSeeder }
 Invoke-BugScopeDocker ps
 Write-Host 'BugScope disponivel em http://127.0.0.1:8000'
