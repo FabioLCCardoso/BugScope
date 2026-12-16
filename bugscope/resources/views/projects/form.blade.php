@@ -9,7 +9,7 @@
         @csrf
         @if($project->exists) @method('put') @endif
         <div><label class="form-label" for="name">Nome do projeto</label>
-        <input name="name" id="name" class="form-control" placeholder="Ex. Nyakuza" required minlength="2" maxlength="80" value="{{ old('name',$project->name) }}"></div>
+        <input name="name" id="name" class="form-control" placeholder="Ex. Loja Online" required minlength="2" maxlength="80" value="{{ old('name',$project->name) }}"></div>
         <div><label class="form-label" for="description">Descrição (opcional)</label>
         <textarea name="description" id="description" class="form-control" rows="5" maxlength="2000">{{ old('description',$project->description) }}</textarea></div>
         <div class="actions justify-content-end"><a class="btn btn-light" href="{{ $project->exists?route('projects.show',$project):route('projects.index') }}">Cancelar</a>

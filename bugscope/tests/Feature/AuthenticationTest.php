@@ -13,7 +13,7 @@ class AuthenticationTest extends TestCase
 
     public function test_guests_are_redirected_to_login(): void
     {
-        foreach (['/', '/dashboard','/projetos'] as $path) {
+        foreach (['/', '/dashboard', '/bugs', '/projetos'] as $path) {
             $this->get($path)->assertRedirect('/login');
         }
         $this->get('/login')->assertOk();

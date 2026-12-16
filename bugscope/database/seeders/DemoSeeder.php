@@ -22,19 +22,19 @@ class DemoSeeder extends Seeder
         }
 
         DB::transaction(function (): void {
-            $owner = User::create(['name' => 'Flavio Demo', 'email' => 'demo@bugscope.test', 'password' => 'BugScope!2026']);
+            $owner = User::create(['name' => 'Alex Demo', 'email' => 'demo@bugscope.test', 'password' => 'BugScope!2026']);
             $ana = User::create(['name' => 'Ana Lima', 'email' => 'ana@bugscope.test', 'password' => Str::random(40)]);
             $leo = User::create(['name' => 'Leo Martins', 'email' => 'leo@bugscope.test', 'password' => Str::random(40)]);
             $people = [$owner, $ana, $leo, null];
             $examples = [
-                ['Nyakuza', 'Combate, efeitos e desempenho da versão WebGL.', [
-                    'Jogo trava ao executar o dash no navegador', 'Combo aéreo mantém o jogador suspenso', 'Tutorial ignora o comando de defesa', 'Contagem de KOs não atualiza na última onda', 'Câmera gira ao soltar o analógico', 'Trilha do ataque fica visível na pausa', 'Caixa de cura reaparece após a coleta', 'Efeito de impacto causa queda de FPS', 'Chefe não inicia a segunda fase', 'Botão de reiniciar fica inativo', 'Som do ataque toca duas vezes', 'Ícone de habilidade cobre a barra de vida',
+                ['Loja Online', 'Catálogo, pagamentos e pedidos.', [
+                    'Pagamento duplicado ao confirmar pedido', 'Cupom expira antes do prazo', 'Carrinho perde a quantidade', 'Estoque demora a atualizar', 'Filtro de preço ignora o limite', 'Imagem cortada no celular', 'Cálculo do frete falha', 'Cor selecionada não aparece no resumo', 'Pedido cancelado aparece como ativo', 'Busca retorna produtos indisponíveis', 'E-mail de confirmação chega duas vezes', 'Preço promocional some na listagem',
                 ]],
-                ['QABot', 'Exploração automática de mapas na Unreal Engine.', [
-                    'Agente atravessa a parede da arena', 'NavMesh não encontra pontos na rampa', 'Marcador de destino permanece após a visita', 'Bot repete o mesmo corredor', 'Relatório omite as coordenadas da colisão', 'Piso móvel é registrado como área segura', 'Agente ignora a borda do mapa', 'Marcadores se acumulam ao reiniciar', 'Rotação do agente oscila perto da saída',
+                ['Agenda', 'Reservas e horários de atendimento.', [
+                    'Horários ocupados aparecem livres', 'Lembrete chega com atraso', 'Reserva aparece no dia seguinte', 'Calendário ignora o feriado', 'Alteração de sala não é salva', 'Cores de categorias se repetem', 'Exportação omite eventos recorrentes', 'Cancelamento não libera horário', 'Fuso horário incorreto na impressão',
                 ]],
-                ['MiniKotlin', 'Análise sintática e geração de código Java.', [
-                    'Compilador aceita variável sem declaração', 'Leitura de decimal falha com vírgula', 'Nome da classe diverge do arquivo de saída', 'Erro de sintaxe indica a linha seguinte', 'Chamada de função perde o segundo parâmetro', 'Laço aninhado gera chaves extras', 'Resultado de divisão perde casas decimais',
+                ['Estoque', 'Entradas, saídas e inventário.', [
+                    'Importação duplica produtos', 'Saldo ignora devoluções', 'Relatório não mostra fornecedor', 'Código de barras perde zero inicial', 'Alerta de estoque não dispara', 'Busca por lote falha', 'Contagem não considera filial',
                 ]],
             ];
             $days = [0, 0, 0, 1, 2, 2, 2, 2, 3, 3, 4, 5, 5, 5, 6, 7, 7, 8, 9, 9, 9, 10, 11, 11, 12, 13, 16, 20];

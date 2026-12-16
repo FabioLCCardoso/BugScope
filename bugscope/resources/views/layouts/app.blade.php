@@ -8,7 +8,7 @@
     </div>
     <nav aria-label="Navegação">
         <div class="eyebrow">Workspace</div>
-        @foreach([['dashboard','grid-1x2','Visão geral'],['projects.index','folder2','Projetos']] as [$to,$icon,$text])
+        @foreach([['dashboard','grid-1x2','Visão geral'],['projects.index','folder2','Projetos'],['bugs.index','bug','Bugs']] as [$to,$icon,$text])
             <a href="{{ route($to) }}" @class(['navitem','selected'=>request()->routeIs(explode('.',$to)[0].'*') || request()->routeIs($to)])>
                 <i class="bi bi-{{ $icon }}"></i>{{ $text }}
             </a>
@@ -36,7 +36,12 @@
         <div class="crumb d-none d-sm-flex align-items-center gap-2">
             <i class="bi bi-layers"></i> Workspace <i class="bi bi-chevron-right small"></i> <strong>@yield('section','Visão geral')</strong>
         </div>
-        <a class="btn btn-primary ms-auto" href="{{ route('projects.create') }}">Novo projeto</a>
+        <form class="quick-search ms-auto" method="get" action="{{ route('bugs.index') }}">
+            <i class="bi bi-search"></i><input name="q" type="search" id="quick-search" maxlength="100" placeholder="Buscar bugs..." aria-label="Buscar bugs"><kbd>/</kbd>
+        </form>
+        <a class="btn btn-primary" href="{{ $railProjects->isEmpty() ? route('projects.create') : route('bugs.create',isset($project) && $project->exists ? ['project'=>$project->id] : []) }}">
+            <i class="bi bi-plus-lg"></i> {{ $railProjects->isEmpty() ? 'Novo projeto' : 'Novo bug' }}
+        </a>
     </header>
     <main id="conteudo" class="page">
         <x-alerts />
